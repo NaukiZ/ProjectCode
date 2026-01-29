@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ProjectCodeX</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Prism.js for syntax highlighting (CSS) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css">
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --bg-darker: #222;
+            --bg-card: #2a2a2a;
+            --text-primary: #fff;
+            --text-secondary: #aaa;
+            --accent: #fff;
+            --accent-light: #ccc;
+            --accent-dark: #555;
+            --beginner: #ccc;
+            --newbie: #aaa;
+            --learner: #888;
+            --apprentice: #666;
+            --junior: #444;
+            --coder: #333;
+            --pro: #ff4444;
+            --master: #111;
+            --grandmaster: #000;
+            --universal: #fff;
+        }
+
+        html {
+            font-size: 14px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000 0%, #222 50%, #000 100%);
+            background-size: 200% 200%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            min-height: 100vh;
+            width: 95vw;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: var(--accent);
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        header:hover {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .user-info {
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            padding: 15px;
+            width: 90%;
+            max-width: 500px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--accent-dark);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .user-info:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-light);
+        }
+
+        .user-details {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--accent-dark);
+            object-fit: cover;
+            border: 2px solid var(--accent-light);
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+        }
+
+        .user-stats {
+            text-align: left;
+        }
+
+        .user-stats h3 {
+            margin: 0;
+            font-size: 1.1em;
+            color: var(--accent);
+        }
+
+        .user-stats p {
+            margin: 5px 0;
+            color: var(--text-secondary);
+            font-size: 0.85em;
+        }
+
+        .challenge-container {
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            padding: 15px;
+            width: 90%;
+            max-width: 700px;
+            margin-bottom: 15px;
+            border: 1px solid var(--accent-dark);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .challenge-container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-light);
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--bg-darker);
+            padding-bottom: 10px;
+        }
+
+        .challenge-title {
+            font-size: 1.4em;
+            color: var(--accent);
+        }
+
+        .challenge-difficulty {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.75em;
+            font-weight: bold;
+            background-color: var(--accent-dark);
+            color: var(--accent);
+        }
+
+        .difficulty-easy {
+            background-color: var(--beginner);
+            color: var(--bg-dark);
+        }
+
+        .difficulty-medium {
+            background-color: var(--apprentice);
+            color: var(--bg-dark);
+        }
+
+        .difficulty-hard {
+            background-color: var(--pro);
+            color: var(--bg-dark);
+        }
+
+        .challenge-timer {
+            font-size: 1.1em;
+            color: var(--accent);
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .challenge-description {
+            margin-bottom: 15px;
+            line-height: 1.4;
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        .code-editor {
+            background-color: var(--bg-darker);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 15px;
+            min-height: 150px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            tab-size: 2;
+            border: 1px solid var(--accent-dark);
+            transition: border 0.3s ease;
+        }
+
+        .code-editor:focus {
+            border-color: var(--accent-light);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+        }
+
+        .challenge-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: all 0.2s ease;
+            background-color: var(--accent-dark);
+            color: var(--accent);
+            border: 1px solid var(--accent-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+        }
+
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%, -50%);
+            transform-origin: 50% 50%;
+        }
+
+        .btn:focus:not(:active)::after {
+            animation: ripple 0.6s ease-out;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+
+        .btn-submit {
+            background-color: var(--accent-light);
+            color: var(--bg-dark);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-run {
+            background-color: var(--accent-light);
+            color: var(--bg-dark);
+        }
+
+        .btn-run:hover {
+            background-color: var(--accent);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .challenge-feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+            font-size: 0.9em;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-success {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--accent);
+            border: 1px solid var(--accent-light);
+        }
+
+        .feedback-error {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--pro);
+            border: 1px solid var(--pro);
+        }
+
+        .hint-container {
+            background-color: var(--bg-darker);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+            display: none;
+            color: var(--text-secondary);
+            font-style: italic;
+            font-size: 0.85em;
+            border: 1px solid var(--accent-dark);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 700px;
+            margin-top: 15px;
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--bg-darker);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.85em;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        #output {
+            background-color: var(--bg-darker);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+            min-height: 100px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            display: none;
+            font-size: 0.85em;
+            border: 1px solid var(--accent-dark);
+        }
+
+        .bgm-toggle {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            z-index: 1000;
+        }
+
+        .bgm-btn {
+            background-color: var(--accent-dark);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .bgm-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .bgm-btn.active {
+            background-color: var(--accent-light);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        .pause-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .pause-content {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 80%;
+            max-width: 350px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--accent-dark);
+            animation: scaleIn 0.3s ease;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .pause-content h2 {
+            margin-top: 0;
+            color: var(--accent);
+            font-size: 1.5em;
+        }
+
+        .pause-btn {
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: var(--accent-dark);
+            color: var(--accent);
+            transition: all 0.2s ease;
+            font-size: 0.9em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pause-btn:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        .pause-btn:active {
+            transform: translateY(0);
+        }
+
+        .timer-warning {
+            color: var(--pro);
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+            animation: blink 1s infinite;
+            font-size: 0.9em;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Game Modes */
+        #complete-the-code, #matching-pairs, #fill-missing-code {
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        #complete-the-code:hover, #matching-pairs:hover, #fill-missing-code:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        #code-snippet, #missing-code-snippet {
+            background-color: var(--bg-darker);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+            border: 1px solid var(--accent-dark);
+        }
+
+        #user-code-input {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid var(--accent-dark);
+            background-color: var(--bg-darker);
+            color: var(--text-primary);
+            transition: border 0.3s ease;
+        }
+
+        #user-code-input:focus {
+            border-color: var(--accent-light);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+        }
+
+        #pairs-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .pair {
+            background-color: var(--bg-darker);
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            flex: 1 1 45%;
+            text-align: center;
+            transition: all 0.2s ease;
+            border: 1px solid var(--accent-dark);
+        }
+
+        .pair:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        .pair.selected {
+            background-color: var(--accent-light);
+            color: var(--bg-dark);
+            border-color: var(--accent-light);
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .code-option {
+            background-color: var(--bg-darker);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--accent-dark);
+        }
+
+        .code-option:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        .code-option.selected {
+            background-color: var(--accent-light);
+            color: var(--bg-dark);
+            border-color: var(--accent-light);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            PROJECT<span>CODEX</span>
+        </header>
+        <div class="user-info">
+            <div class="user-details">
+                <img id="user-avatar" class="user-avatar" src="" alt="User Avatar">
+                <div class="user-stats">
+                    <h3 id="username">Username</h3>
+                    <p>Rank: <span id="user-rank">Newcomer</span></p>
+                    <p>EXP: <span id="user-exp">0</span></p>
+                </div>
+            </div>
+            <div>
+                <p>Current Streak: <span id="user-streak">0</span> days</p>
+            </div>
+        </div>
+        <div class="challenge-container">
+            <div class="challenge-header">
+                <div class="challenge-title" id="challenge-title">Challenge</div>
+                <div class="challenge-difficulty" id="challenge-difficulty">Easy</div>
+            </div>
+            <div class="challenge-timer" id="challenge-timer">Time: 00:00</div>
+            <div class="challenge-description" id="challenge-description">Solve the challenge!</div>
+
+            <!-- Complete the Code Game Mode -->
+            <div id="complete-the-code" class="game-mode" style="display: none;">
+                <h3>Complete the Code</h3>
+                <p id="code-prompt">Fill in the missing part of the code:</p>
+                <pre class="code-snippet" id="code-snippet"></pre>
+                <input type="text" id="user-code-input" placeholder="Your code here...">
+                <button class="btn btn-submit" onclick="checkCodeCompletion()">Submit</button>
+                <div id="code-feedback"></div>
+            </div>
+
+            <!-- Matching Pairs Game Mode -->
+            <div id="matching-pairs" class="game-mode" style="display: none;">
+                <h3>Matching Pairs</h3>
+                <p>Match the code snippets to their correct language:</p>
+                <div id="pairs-container"></div>
+                <button class="btn btn-submit" onclick="checkMatchingPairs()">Submit</button>
+                <div id="pairs-feedback"></div>
+            </div>
+
+            <!-- Fill in the Missing Code Game Mode -->
+            <div id="fill-missing-code" class="game-mode" style="display: none;">
+                <h3>Fill in the Missing Code</h3>
+                <p id="missing-code-prompt">Select the correct code to complete the snippet:</p>
+                <pre class="code-snippet" id="missing-code-snippet"></pre>
+                <div id="missing-code-options" class="options-container"></div>
+                <button class="btn btn-submit" onclick="checkMissingCode()">Submit</button>
+                <div id="missing-code-feedback"></div>
+            </div>
+        </div>
+        <div class="challenge-feedback" id="challenge-feedback"></div>
+        <div class="navigation">
+        </div>
+    </div>
+
+    <div class="pause-overlay" id="pauseOverlay">
+        <div class="pause-content">
+            <h2>Paused</h2>
+            <button class="pause-btn" onclick="resumeGame()">Resume</button>
+            <button class="pause-btn" onclick="restartChallenge()">Restart</button>
+            <button class="pause-btn" onclick="goBack()">Back to Home</button>
+        </div>
+    </div>
+
+    <audio id="bgm" loop>
+        <source src="okokok.mp3" type="audio/mpeg">
+    </audio>
+    <div class="bgm-toggle">
+        <button id="toggleBGM" class="btn bgm-btn">
+            <i class="fas fa-music"></i>
+        </button>
+    </div>
+
+    <!-- Prism.js for syntax highlighting (JS) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-javascript.min.js"></script>
+    <script>
+        // XP Distribution System
+        const rankingSystem = {
+            "Beginner Tier": {
+                "Newcomer": { difficulty: "Very Easy", exp_per_challenge: 5, time_limit: 300 },
+                "Newbie": { difficulty: "Easy", exp_per_challenge: 10, time_limit: 240 },
+                "Learner": { difficulty: "Easy–Medium", exp_per_challenge: 15, time_limit: 180 },
+            },
+            "Intermediate Tier": {
+                "Apprentice": { difficulty: "Medium", exp_per_challenge: 20, time_limit: 120 },
+                "Junior": { difficulty: "Medium–Hard", exp_per_challenge: 25, time_limit: 90 },
+                "Coder": { difficulty: "Hard", exp_per_challenge: 30, time_limit: 60 },
+            },
+            "Advanced Tier": {
+                "Pro": { difficulty: "Hard", exp_per_challenge: 35, time_limit: 45 },
+                "Master": { difficulty: "Very Hard", exp_per_challenge: 40, time_limit: 30 },
+                "Grandmaster": { difficulty: "Extreme", exp_per_challenge: 50, time_limit: 20 },
+            }
+        };
+        const rankUpRequirements = {
+            "Newcomer → Newbie": 50,
+            "Newbie → Learner": 150,
+            "Learner → Apprentice": 300,
+            "Apprentice → Junior": 500,
+            "Junior → Coder": 750,
+            "Coder → Pro": 1100,
+            "Pro → Master": 1600,
+            "Master → Grandmaster": 2300
+        };
+
+        let achievements = [
+            { id: 1, name: "First Steps", description: "Complete your first challenge.", tier: "beginner", class: "beginner", unlocked: false },
+            { id: 2, name: "Hello World!", description: "Finish 3 very-easy tasks.", tier: "beginner", class: "beginner", unlocked: false },
+            { id: 3, name: "Awakening Coder", description: "Reach 50 EXP.", tier: "beginner", class: "beginner", unlocked: false },
+            { id: 4, name: "Beginner Momentum", description: "Finish 5 easy tasks.", tier: "beginner", class: "newbie", unlocked: false },
+            { id: 5, name: "Syntax Survivor", description: "Solve a challenge without mistakes.", tier: "beginner", class: "newbie", unlocked: false },
+            { id: 6, name: "Upgraded!", description: "Hit 150 EXP.", tier: "beginner", class: "newbie", unlocked: false },
+            { id: 7, name: "Loop Learner", description: "Finish your first loop-based challenge.", tier: "beginner", class: "learner", unlocked: false },
+            { id: 8, name: "Rising Programmer", description: "Complete 10 challenges total.", tier: "beginner", class: "learner", unlocked: false },
+            { id: 9, name: "Level-Up Journey", description: "Reach 300 EXP.", tier: "beginner", class: "learner", unlocked: false },
+            { id: 10, name: "Logic Builder", description: "Finish 3 medium tasks.", tier: "intermediate", class: "apprentice", unlocked: false },
+            { id: 11, name: "Bug Buster (Bronze)", description: "Fix a given code snippet.", tier: "intermediate", class: "apprentice", unlocked: false },
+            { id: 12, name: "Consistency Hero", description: "Reach a 3-day streak.", tier: "intermediate", class: "apprentice", unlocked: false },
+            { id: 13, name: "Array Warrior", description: "Complete a challenge involving array operations.", tier: "intermediate", class: "junior", unlocked: false },
+            { id: 14, name: "Heat Level Rising", description: "Complete 5 intermediate tasks.", tier: "intermediate", class: "junior", unlocked: false },
+            { id: 15, name: "Coder On Fire", description: "Reach a 5-day streak.", tier: "intermediate", class: "junior", unlocked: false },
+            { id: 16, name: "Nested Knight", description: "Complete a nested loop challenge.", tier: "intermediate", class: "coder", unlocked: false },
+            { id: 17, name: "Bug Buster (Silver)", description: "Fix 3 medium–hard bug challenges.", tier: "intermediate", class: "coder", unlocked: false },
+            { id: 18, name: "Halfway Hero", description: "Reach 750 EXP.", tier: "intermediate", class: "coder", unlocked: false },
+            { id: 19, name: "Sharp Mind", description: "Solve a hard problem with no hints.", tier: "advanced", class: "pro", unlocked: false },
+            { id: 20, name: "Big Brain Moment", description: "Finish challenge with < 2 mistakes.", tier: "advanced", class: "pro", unlocked: false },
+            { id: 21, name: "Streak Machine", description: "Reach a 7-day streak.", tier: "advanced", class: "pro", unlocked: false },
+            { id: 22, name: "Optimization Lord", description: "Improve a given code challenge.", tier: "advanced", class: "master", unlocked: false },
+            { id: 23, name: "Bug Buster (Gold)", description: "Fix 5 hard-level bugs.", tier: "advanced", class: "master", unlocked: false },
+            { id: 24, name: "Mastery Begins", description: "Reach 1,600 EXP.", tier: "advanced", class: "master", unlocked: false },
+            { id: 25, name: "One With the Code", description: "Solve an extreme challenge.", tier: "advanced", class: "grandmaster", unlocked: false },
+            { id: 26, name: "Iron Streak", description: "Reach a 14-day streak.", tier: "advanced", class: "grandmaster", unlocked: false },
+            { id: 27, name: "Grandmaster of Logic", description: "Reach 2,300 EXP.", tier: "advanced", class: "grandmaster", unlocked: false },
+            { id: 28, name: "Perfect Execution", description: "Solve 3 challenges in a row without errors.", tier: "universal", class: "universal", unlocked: false },
+            { id: 29, name: "Speed Demon", description: "Finish a challenge under the time limit.", tier: "universal", class: "universal", unlocked: false },
+            { id: 30, name: "Big Combo", description: "Complete 5 challenges in one session.", tier: "universal", class: "universal", unlocked: false },
+            { id: 31, name: "Curious Mind", description: "View a tutorial / help page.", tier: "universal", class: "universal", unlocked: false },
+            { id: 32, name: "Explorer", description: "Try 3 different challenge categories.", tier: "universal", class: "universal", unlocked: false },
+            { id: 33, name: "Persistent Programmer", description: "Fail and retry a challenge 5 times.", tier: "universal", class: "universal", unlocked: false },
+            { id: 34, name: "Night Owl", description: "Complete a challenge between 12am–3am.", tier: "universal", class: "universal", unlocked: false, hidden: true },
+            { id: 35, name: "Early Bird", description: "Complete a challenge between 5am–7am.", tier: "universal", class: "universal", unlocked: false, hidden: true },
+            { id: 36, name: "Unstoppable", description: "Play 2+ hours straight.", tier: "universal", class: "universal", unlocked: false, hidden: true },
+            { id: 37, name: "Keyboard Warrior", description: "Type more than 500 keystrokes on a challenge.", tier: "universal", class: "universal", unlocked: false, hidden: true },
+        ];
+
+        function updateRank(exp) {
+            if (exp < 50) return "Newcomer";
+            else if (exp < 150) return "Newbie";
+            else if (exp < 300) return "Learner";
+            else if (exp < 500) return "Apprentice";
+            else if (exp < 750) return "Junior";
+            else if (exp < 1100) return "Coder";
+            else if (exp < 1600) return "Pro";
+            else if (exp < 2300) return "Master";
+            else return "Grandmaster";
+        }
+
+        function checkAchievements(user) {
+            if (user.totalProblemsSolved >= 1) achievements[0].unlocked = true;
+            if (user.totalProblemsSolved >= 3) achievements[1].unlocked = true;
+            if (user.exp >= 50) achievements[2].unlocked = true;
+            if (user.totalProblemsSolved >= 5) achievements[3].unlocked = true;
+            if (user.exp >= 150) achievements[5].unlocked = true;
+            if (user.totalProblemsSolved >= 10) achievements[7].unlocked = true;
+            if (user.dailyStreak >= 3) achievements[11].unlocked = true;
+            if (user.totalProblemsSolved >= 5) achievements[13].unlocked = true;
+            if (user.dailyStreak >= 5) achievements[14].unlocked = true;
+            if (user.exp >= 750) achievements[17].unlocked = true;
+            if (user.dailyStreak >= 7) achievements[20].unlocked = true;
+            if (user.exp >= 1600) achievements[23].unlocked = true;
+            if (user.dailyStreak >= 14) achievements[25].unlocked = true;
+            if (user.exp >= 2300) achievements[26].unlocked = true;
+            if (user.totalProblemsSolved >= 5) achievements[29].unlocked = true;
+        }
+
+        // Super Easy Challenges for Newbie Rank
+        const htmlChallenges = [
+            {
+                type: "complete-the-code",
+                prompt: "Add a heading to the HTML: `<html><body>___</body></html>`",
+                solution: "<h1>Hello!</h1>",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Add a paragraph: `<html><body>___</body></html>`",
+                solution: "<p>This is a paragraph.</p>",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Add an image: `<html><body>___</body></html>`",
+                solution: '<img src="image.jpg" alt="Sample Image">',
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Add a link: `<html><body>___</body></html>`",
+                solution: '<a href="https://example.com">Click Me</a>',
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Add a button: `<html><body>___</body></html>`",
+                solution: '<button>Click Me</button>',
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Add a list: `<html><body>___</body></html>`",
+                solution: '<ul><li>Item 1</li><li>Item 2</li></ul>',
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Add a div: `<html><body>___</body></html>`",
+                solution: '<div>This is a div.</div>',
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Add a span: `<html><body>___</body></html>`",
+                solution: '<span>This is a span.</span>',
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Add a bold text: `<html><body>___</body></html>`",
+                solution: '<strong>Bold Text</strong>',
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Add a line break: `<html><body>___</body></html>`",
+                solution: '<br>',
+                difficulty: "Very Easy"
+            }
+        ];
+
+        const cssChallenges = [
+            {
+                type: "complete-the-code",
+                prompt: "Change text color to red: `p { ___ }`",
+                solution: "color: red;",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Change background color to blue: `body { ___ }`",
+                solution: "background-color: blue;",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Change font size to 20px: `h1 { ___ }`",
+                solution: "font-size: 20px;",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Center text: `p { ___ }`",
+                solution: "text-align: center;",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Add a border: `div { ___ }`",
+                solution: "border: 1px solid black;",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Add padding: `div { ___ }`",
+                solution: "padding: 10px;",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Add margin: `div { ___ }`",
+                solution: "margin: 20px;",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Change font family: `body { ___ }`",
+                solution: "font-family: Arial;",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Make text bold: `p { ___ }`",
+                solution: "font-weight: bold;",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Change text to uppercase: `p { ___ }`",
+                solution: "text-transform: uppercase;",
+                difficulty: "Very Easy"
+            }
+        ];
+
+        const jsChallenges = [
+            {
+                type: "complete-the-code",
+                prompt: "Print 'Hello' to the console: `console.___('Hello');`",
+                solution: "log",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Declare a variable: `___ name = 'John';`",
+                solution: "let",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Add two numbers: `let sum = 2 ___ 3;`",
+                solution: "+",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Create a function: `___ greet() { return 'Hi'; }`",
+                solution: "function",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Call a function: `___('Hello');`",
+                solution: "alert",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Check if a number is greater than 5: `if (num ___ 5) { }`",
+                solution: ">",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Create an array: `let arr = ___;`",
+                solution: "[]",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Access the first element of an array: `let first = arr___;`",
+                solution: "[0]",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Create an object: `let obj = ___;`",
+                solution: "{}",
+                difficulty: "Very Easy"
+            },
+            {
+                type: "complete-the-code",
+                prompt: "Add a property to an object: `obj.name = ___;`",
+                solution: "'John'",
+                difficulty: "Very Easy"
+            }
+        ];
+
+        let currentChallengeIndex = 0;
+        let currentUser = null;
+        let currentTier = "Newcomer";
+        let timer;
+        let timeLeft;
+        let isPaused = false;
+        let selectedLanguage = null;
+        let selectedChallenges = [];
+        let currentChallenge = null;
+
+        // DOM elements
+        const usernameElement = document.getElementById("username");
+        const userRankElement = document.getElementById("user-rank");
+        const userExpElement = document.getElementById("user-exp");
+        const userStreakElement = document.getElementById("user-streak");
+        const userAvatarElement = document.getElementById("user-avatar");
+        const challengeTitleElement = document.getElementById("challenge-title");
+        const challengeDifficultyElement = document.getElementById("challenge-difficulty");
+        const challengeTimerElement = document.getElementById("challenge-timer");
+        const timerWarningElement = document.getElementById("timer-warning");
+        const challengeDescriptionElement = document.getElementById("challenge-description");
+        const codeEditorElement = document.getElementById("code-editor");
+        const hintContainerElement = document.getElementById("hint-container");
+        const challengeFeedbackElement = document.getElementById("challenge-feedback");
+        const outputElement = document.getElementById("output");
+        const pauseOverlay = document.getElementById("pauseOverlay");
+
+        // Load user data and set up the first challenge
+        document.addEventListener('DOMContentLoaded', function() {
+            selectedLanguage = localStorage.getItem("selectedLanguage");
+            const selectedTier = localStorage.getItem("selectedTier");
+            const user = localStorage.getItem("currentUser");
+
+            if (!selectedLanguage || !selectedTier || !user) {
+                alert("No challenge or user selected. Redirecting to home.");
+                window.location.href = "index2.html";
+                return;
+            }
+
+            currentUser = JSON.parse(localStorage.getItem(user));
+            const savedAchievements = localStorage.getItem(`${currentUser.username}_achievements`);
+            if (savedAchievements) {
+                achievements = JSON.parse(savedAchievements);
+            }
+            currentTier = currentUser.rank;
+            currentChallengeIndex = 0;
+            updateUserInfo();
+
+            // Set challenges based on selected language
+            if (selectedLanguage === "HTML") {
+                selectedChallenges = htmlChallenges;
+            } else if (selectedLanguage === "CSS") {
+                selectedChallenges = cssChallenges;
+            } else if (selectedLanguage === "JavaScript") {
+                selectedChallenges = jsChallenges;
+            }
+
+            // ESC key to pause
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    pauseGame();
+                }
+            });
+
+            // Load a challenge based on the selected language
+            loadChallenge();
+        });
+
+        // BGM Toggle
+        const bgm = document.getElementById('bgm');
+        const toggleBGM = document.getElementById('toggleBGM');
+        let isBGMPlaying = false;
+
+        // Play music on first user interaction
+        document.addEventListener('click', function() {
+            if (!isBGMPlaying) {
+                bgm.play().catch(e => console.log("Error playing music:", e));
+                toggleBGM.classList.add('active');
+                isBGMPlaying = true;
+            }
+        }, { once: true });
+
+        toggleBGM.addEventListener('click', function() {
+            if (isBGMPlaying) {
+                bgm.pause();
+                toggleBGM.classList.remove('active');
+            } else {
+                bgm.play().catch(e => console.log("Error playing music:", e));
+                toggleBGM.classList.add('active');
+            }
+            isBGMPlaying = !isBGMPlaying;
+        });
+
+        // Pause game
+        function pauseGame() {
+            clearInterval(timer);
+            pauseOverlay.style.display = 'flex';
+            isPaused = true;
+            if (isBGMPlaying) {
+                bgm.pause();
+            }
+        }
+
+        // Resume game
+        function resumeGame() {
+            startTimer(timeLeft);
+            pauseOverlay.style.display = 'none';
+            isPaused = false;
+            if (isBGMPlaying) {
+                bgm.play().catch(e => console.log("Error resuming music:", e));
+            }
+        }
+
+        // Restart challenge
+        function restartChallenge() {
+            clearInterval(timer);
+            loadChallenge();
+            pauseOverlay.style.display = 'none';
+            isPaused = false;
+            if (isBGMPlaying) {
+                bgm.play().catch(e => console.log("Error resuming music:", e));
+            }
+        }
+
+        // Update user info in the UI
+        function updateUserInfo() {
+            usernameElement.textContent = currentUser.username;
+            userRankElement.textContent = currentUser.rank;
+            userExpElement.textContent = currentUser.exp;
+            userStreakElement.textContent = currentUser.dailyStreak;
+            if (currentUser.profilePic) {
+                userAvatarElement.src = currentUser.profilePic;
+            }
+        }
+
+        // Load a challenge based on the selected language
+        function loadChallenge() {
+            // Hide all game modes initially
+            document.getElementById("complete-the-code").style.display = "none";
+            document.getElementById("matching-pairs").style.display = "none";
+            document.getElementById("fill-missing-code").style.display = "none";
+
+            // Select a random challenge from the selectedChallenges array
+            const randomIndex = Math.floor(Math.random() * selectedChallenges.length);
+            const challenge = selectedChallenges[randomIndex];
+            currentChallenge = challenge;
+
+            if (challenge.type === "complete-the-code") {
+                loadCompleteTheCode(challenge);
+            } else if (challenge.type === "matching-pairs") {
+                loadMatchingPairs(challenge.pairs);
+                document.getElementById("matching-pairs").style.display = "block";
+            } else if (challenge.type === "fill-missing-code") {
+                loadFillMissingCode(challenge);
+            }
+        }
+
+        function loadCompleteTheCode(challenge) {
+            document.getElementById("complete-the-code").style.display = "block";
+            document.getElementById("code-prompt").textContent = challenge.prompt;
+            document.getElementById("code-snippet").textContent = challenge.prompt;
+            document.getElementById("user-code-input").value = "";
+            document.getElementById("code-feedback").style.display = "none";
+
+            // Set difficulty
+            challengeDifficultyElement.textContent = challenge.difficulty;
+            challengeDifficultyElement.className = "challenge-difficulty";
+            if (challenge.difficulty.includes("Easy")) {
+                challengeDifficultyElement.classList.add("difficulty-easy");
+            } else if (challenge.difficulty.includes("Medium")) {
+                challengeDifficultyElement.classList.add("difficulty-medium");
+            } else {
+                challengeDifficultyElement.classList.add("difficulty-hard");
+            }
+
+            // Set timer
+            let timeLimit = 0;
+            for (const tier in rankingSystem) {
+                for (const [rank, details] of Object.entries(rankingSystem[tier])) {
+                    if (rank === currentTier) {
+                        timeLimit = details.time_limit;
+                        break;
+                    }
+                }
+            }
+
+            timeLeft = timeLimit;
+            updateTimerDisplay();
+            startTimer(timeLimit);
+        }
+
+        // Load Fill in the Missing Code challenge
+        function loadFillMissingCode(challenge) {
+            document.getElementById("fill-missing-code").style.display = "block";
+            document.getElementById("missing-code-prompt").textContent = challenge.prompt;
+            document.getElementById("missing-code-snippet").textContent = challenge.snippet;
+            document.getElementById("missing-code-feedback").style.display = "none";
+
+            const optionsContainer = document.getElementById("missing-code-options");
+            optionsContainer.innerHTML = "";
+
+            challenge.options.forEach((option, index) => {
+                const optionElement = document.createElement("div");
+                optionElement.className = "code-option";
+                optionElement.textContent = option;
+                optionElement.dataset.index = index;
+                optionElement.onclick = () => selectCodeOption(optionElement);
+                optionsContainer.appendChild(optionElement);
+            });
+
+            // Set difficulty
+            challengeDifficultyElement.textContent = challenge.difficulty;
+            challengeDifficultyElement.className = "challenge-difficulty";
+            if (challenge.difficulty.includes("Easy")) {
+                challengeDifficultyElement.classList.add("difficulty-easy");
+            } else if (challenge.difficulty.includes("Medium")) {
+                challengeDifficultyElement.classList.add("difficulty-medium");
+            } else {
+                challengeDifficultyElement.classList.add("difficulty-hard");
+            }
+
+            // Set timer
+            let timeLimit = 0;
+            for (const tier in rankingSystem) {
+                for (const [rank, details] of Object.entries(rankingSystem[tier])) {
+                    if (rank === currentTier) {
+                        timeLimit = details.time_limit;
+                        break;
+                    }
+                }
+            }
+
+            timeLeft = timeLimit;
+            updateTimerDisplay();
+            startTimer(timeLimit);
+        }
+
+        // Select a code option
+        let selectedCodeOption = null;
+
+        function selectCodeOption(element) {
+            if (selectedCodeOption) {
+                selectedCodeOption.classList.remove("selected");
+            }
+            selectedCodeOption = element;
+            element.classList.add("selected");
+        }
+
+        // Check the selected code option
+        function checkMissingCode() {
+            if (!selectedCodeOption) {
+                showFeedback("Please select an option!", "error");
+                return;
+            }
+
+            const feedbackElement = document.getElementById("missing-code-feedback");
+            const selectedIndex = parseInt(selectedCodeOption.dataset.index);
+
+            if (selectedIndex === currentChallenge.correctOption) {
+                feedbackElement.textContent = "Correct! Well done!";
+                feedbackElement.style.background = "rgba(255, 255, 255, 0.1)";
+                feedbackElement.style.color = "var(--accent)";
+                feedbackElement.style.display = "block";
+
+                // Update user EXP and progress
+                let expReward = 0;
+                for (const tier in rankingSystem) {
+                    for (const [rank, details] of Object.entries(rankingSystem[tier])) {
+                        if (rank === currentTier) {
+                            expReward = details.exp_per_challenge;
+                            break;
+                        }
+                    }
+                }
+
+                currentUser.exp += expReward;
+                currentUser.totalProblemsSolved = (currentUser.totalProblemsSolved || 0) + 1;
+                currentUser.rank = updateRank(currentUser.exp);
+                checkAchievements(currentUser);
+                localStorage.setItem(currentUser.username, JSON.stringify(currentUser));
+                localStorage.setItem(`${currentUser.username}_achievements`, JSON.stringify(achievements));
+
+                updateUserInfo();
+
+                setTimeout(loadChallenge, 1500);
+            } else {
+                feedbackElement.textContent = "Not quite right. Try again!";
+                feedbackElement.style.background = "rgba(255, 255, 255, 0.1)";
+                feedbackElement.style.color = "var(--pro)";
+                feedbackElement.style.display = "block";
+            }
+        }
+
+        function startTimer(duration) {
+            clearInterval(timer);
+            timer = setInterval(function() {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 10) {
+                    timerWarningElement.style.display = "block";
+                }
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    showFeedback("Time's up! Auto-submitting...", "error");
+                    setTimeout(function() {
+                        if (document.getElementById("complete-the-code").style.display === "block") {
+                            checkCodeCompletion();
+                        } else if (document.getElementById("matching-pairs").style.display === "block") {
+                            checkMatchingPairs();
+                        } else if (document.getElementById("fill-missing-code").style.display === "block") {
+                            checkMissingCode();
+                        }
+                    }, 2000);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            challengeTimerElement.textContent = `Time: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Load matching pairs for the challenge
+        function loadMatchingPairs(pairs) {
+            const container = document.getElementById("pairs-container");
+            container.innerHTML = "";
+            selectedPairs = [];
+
+            // Shuffle the pairs
+            const shuffledPairs = [...pairs].sort(() => Math.random() - 0.5);
+
+            shuffledPairs.forEach((pair, index) => {
+                const pairElement = document.createElement("div");
+                pairElement.className = "pair";
+                pairElement.textContent = pair.code;
+                pairElement.dataset.index = index;
+                pairElement.dataset.type = "code";
+                pairElement.onclick = () => selectPair(pairElement);
+                container.appendChild(pairElement);
+
+                const languageElement = document.createElement("div");
+                languageElement.className = "pair";
+                languageElement.textContent = pair.language;
+                languageElement.dataset.index = index;
+                languageElement.dataset.type = "language";
+                languageElement.onclick = () => selectPair(languageElement);
+                container.appendChild(languageElement);
+            });
+        }
+
+        // Complete the Code logic
+        function checkCodeCompletion() {
+            const userInput = document.getElementById("user-code-input").value.trim();
+            const feedbackElement = document.getElementById("code-feedback");
+
+            if (userInput === currentChallenge.solution) {
+                feedbackElement.textContent = "Correct! Well done!";
+                feedbackElement.style.background = "rgba(255, 255, 255, 0.1)";
+                feedbackElement.style.color = "var(--accent)";
+                feedbackElement.style.display = "block";
+
+                // Update user EXP and progress
+                let expReward = 0;
+                for (const tier in rankingSystem) {
+                    for (const [rank, details] of Object.entries(rankingSystem[tier])) {
+                        if (rank === currentTier) {
+                            expReward = details.exp_per_challenge;
+                            break;
+                        }
+                    }
+                }
+
+                currentUser.exp += expReward;
+                currentUser.totalProblemsSolved = (currentUser.totalProblemsSolved || 0) + 1;
+                currentUser.rank = updateRank(currentUser.exp);
+                checkAchievements(currentUser);
+                localStorage.setItem(currentUser.username, JSON.stringify(currentUser));
+                localStorage.setItem(`${currentUser.username}_achievements`, JSON.stringify(achievements));
+
+                updateUserInfo();
+
+                setTimeout(loadChallenge, 1500);
+            } else {
+                feedbackElement.textContent = "Not quite right. Try again!";
+                feedbackElement.style.background = "rgba(255, 255, 255, 0.1)";
+                feedbackElement.style.color = "var(--pro)";
+                feedbackElement.style.display = "block";
+            }
+        }
+
+        // Matching Pairs logic
+        let selectedPairs = [];
+
+        function selectPair(element) {
+            if (element.classList.contains("selected")) {
+                element.classList.remove("selected");
+                selectedPairs = selectedPairs.filter(pair => pair !== element);
+            } else {
+                element.classList.add("selected");
+                selectedPairs.push(element);
+            }
+        }
+
+        function checkMatchingPairs() {
+            const feedbackElement = document.getElementById("pairs-feedback");
+
+            if (selectedPairs.length !== 2) {
+                feedbackElement.textContent = "Please select a code snippet and its matching language!";
+                feedbackElement.style.background = "rgba(255, 255, 255, 0.1)";
+                feedbackElement.style.color = "var(--pro)";
+                feedbackElement.style.display = "block";
+                return;
+            }
+
+            const [first, second] = selectedPairs;
+            const isCodeFirst = first.dataset.type === "code";
+            const codeElement = isCodeFirst ? first : second;
+            const languageElement = isCodeFirst ? second : first;
+
+            const codeIndex = codeElement.dataset.index;
+            const isCorrect = currentChallenge.pairs[codeIndex].language === languageElement.textContent;
+
+            if (isCorrect) {
+                feedbackElement.textContent = "Correct! Well done!";
+                feedbackElement.style.background = "rgba(255, 255, 255, 0.1)";
+                feedbackElement.style.color = "var(--accent)";
+                feedbackElement.style.display = "block";
+
+                // Remove the matched pairs
+                codeElement.style.display = "none";
+                languageElement.style.display = "none";
+                selectedPairs = [];
+
+                // Check if all pairs are matched
+                const allMatched = document.querySelectorAll(".pair:not([style*='display: none'])").length === 0;
+                if (allMatched) {
+                    // Update user EXP and progress
+                    let expReward = 0;
+                    for (const tier in rankingSystem) {
+                        for (const [rank, details] of Object.entries(rankingSystem[tier])) {
+                            if (rank === currentTier) {
+                                expReward = details.exp_per_challenge;
+                                break;
+                            }
+                        }
+                    }
+
+                    currentUser.exp += expReward;
+                    currentUser.totalProblemsSolved = (currentUser.totalProblemsSolved || 0) + 1;
+                    currentUser.rank = updateRank(currentUser.exp);
+                    checkAchievements(currentUser);
+                    localStorage.setItem(currentUser.username, JSON.stringify(currentUser));
+                    localStorage.setItem(`${currentUser.username}_achievements`, JSON.stringify(achievements));
+
+                    updateUserInfo();
+
+                    setTimeout(loadChallenge, 1500);
+                }
+            } else {
+                feedbackElement.textContent = "Not quite right. Try again!";
+                feedbackElement.style.background = "rgba(255, 255, 255, 0.1)";
+                feedbackElement.style.color = "var(--pro)";
+                feedbackElement.style.display = "block";
+            }
+        }
+
+        function goBack() {
+            clearInterval(timer);
+            window.location.href = "index2.html";
+        }
+
+        function showFeedback(message, type) {
+            challengeFeedbackElement.textContent = message;
+            challengeFeedbackElement.className = `challenge-feedback feedback-${type}`;
+            challengeFeedbackElement.style.display = "block";
+            setTimeout(() => {
+                challengeFeedbackElement.style.display = "none";
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
